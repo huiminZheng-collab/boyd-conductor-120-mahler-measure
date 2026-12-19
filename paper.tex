@@ -1,0 +1,532 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=27mm,top=25mm,bottom=25mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16334D}
+\definecolor{teal}{HTML}{006962}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Boyd's Mahler measure identity at conductor 120},pdfauthor={Huimin Zheng},pdfsubject={Proof draft v1.0, 19 December 2026},pdfkeywords={Mahler measure, conductor 120, modular units, elliptic curves, random walks}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Huimin Zheng}
+\fancyhead[R]{\small\sffamily\color{ink}Mahler measure at conductor 120}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}PROOF DRAFT \enspace / \enspace 1.0}
+\fancyfoot[R]{\footnotesize\sffamily 19 December 2026 \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{cover}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\sectionmarkx}[1]{\section*{\color{ink}\large\sffamily #1}}
+\newcommand{\subhead}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\Om}{\Omega^+}
+\newcommand{\of}{\omega_f}
+\newcommand{\wbar}{\overline{\omega_f}}
+\newcommand{\GG}{\Gamma_0(N)}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\acosh}{arcosh}
+\DeclareMathOperator{\Rea}{Re}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{cover}
+\noindent{\color{teal}\sffamily\small NUMBER THEORY \hfill PROOF DRAFT 1.0}\par
+\noindent{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{6pt}
+{\centering\color{ink}\LARGE\bfseries Boyd's Mahler measure identity\\[3pt] at conductor 120\par}
+\smallskip
+{\centering\large Huimin Zheng\par}
+\medskip
+\noindent\textbf{Abstract.}
+We give a proof of the $k=6$ entry of Boyd's Table 1. A pair of modular
+units on $X_0(120)$ gives the coordinate symbol on an elliptic quotient
+of degree eight, up to an explicit constant symbol. A symmetry at 2
+allows the Rankin integral to be unfolded with all cusp terms accounted
+for. We also give a second calculation of the real period using a
+square-lattice walk. Both arguments use the same modular parametrization.
+\par\smallskip
+\noindent\textbf{Theorem.}
+For $E\colon Y^2=X(X^2+28X+16)$, with $L(E,s)$ in the classical normalization,
+\begin{equation}
+ \boxed{\displaystyle
+ \mu:=m(6+x+x^{-1}+y+y^{-1})
+      =\frac{15}{\pi^2}L(E,2)=\tfrac12 L'(E,0).}
+ \label{main}
+\end{equation}
+Here $m(P)$ is the mean of $\log|P|$ for normalized Haar measure on
+the two unit circles. In Boyd's convention the ratio $L'(E,0)/\mu$ is 2
+\cite[Table 1, p.~53]{boyd}. The polynomial is positive on this torus.
+
+\sectionmarkx{1. The real regulator period}
+On $6+x+1/x+y+1/y=0$ put $p=xy$ and
+$\LL=(x-1/x-y+1/y)/2$. Direct substitution gives the birational maps
+\[
+ \LL^2=7-p-p^{-1},\quad (X,Y)=(-4p,8p\LL),\qquad
+ x=\frac{p(\LL-3)}{1+p},\quad y=-\frac{p(\LL+3)}{1+p}.
+\]
+Write $\omega=\dd X/Y=-\dd p/(2p\LL)=\dd\log x/(y-y^{-1})$ and
+$\eta_2(g,h)=\log|g|\,\dd\arg h-\log|h|\,\dd\arg g$.
+Let $\gamma^-$ follow $x=e^{-\ii\theta}$ once for increasing $\theta$,
+with $y<-1$ the outer root. Jensen's formula gives
+$\int_{\gamma^-}\eta_2(x,y)=2\pi\mu$, and $\int_{\gamma^-}\omega$ is
+positive imaginary. This simple closed curve has nonzero period, hence
+is primitive.
+
+At the four corners where $x,y$ have zeros or poles, the leading
+ratio or product is $-1$. Thus the tame symbols have modulus one.
+The angular term of $\eta_2$ vanishes there, and a local primitive
+differs from its limit by $O(r|\log r|)$ at radius $r$. The form gives
+a real cohomology class on $E$ and is odd under conjugation, so its
+real-cycle period vanishes. The three real roots of the cubic give a
+rectangular period lattice. The identity component with positive real
+period $\Om$ and $\gamma^-$ form an oriented integral basis.
+The bilinear relation gives
+\begin{equation}
+             \int_E\eta_2(x,y)\wedge\bar\omega=-2\pi\Om\mu.
+             \label{period}
+\end{equation}
+The local estimate justifies taking this pairing on the compact curve.
+\newpage
+\sectionmarkx{2. Modular units and the elliptic map}
+Take $N=120$, $q=e^{2\pi\ii z}$ and let $\eta$ denote Dedekind's eta
+function. For $j=1,3,5,15$ in that order, put $s_j=1,-1,-1,1$. Write
+\[
+ [r,t]=\prod_{i=0}^3\prod_{j\mid15}\eta(2^i jz)^{r_i t_j}.
+\]
+We use the following four quotients. For exponents $e_d$ of $\eta(dz)$
+the last columns give the two cusp tests and the character test.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}clcrrc@{}}
+\toprule
+$[r,t]$ & $r$ & $t$ & $\sum d e_d$ & $\sum(N/d)e_d$ & $\prod d^{e_d}$\\
+\midrule
+$G$ & $(1,-1,-1,1)$ & $s$ & 24&24&1\\
+$h$ & $(1,-2,2,-1)$ & $\mathbf1$ & $-72$&72&$1/16$\\
+$U$ & $(2,-1,-1,2)$ & $s$ & 96&96&1\\
+$P$ & $(0,3,-3,0)$ & $s$ & $-48$&48&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+All exponent sums vanish. The eta-quotient criterion \cite[Thms.~2.4--2.5]{eta}
+gives modular units on $X_0(N)$. The cusps $1/c$ with $c=2^e j\mid N$
+exhaust the list since $\gcd(c,N/c)$ is 1 or 2. Their orders follow from
+\[
+ \ord_{1/c}[r,t]=\frac{N}{24\gcd(c^2,N)}
+                 \sum_{d\mid N}e_d\,\frac{\gcd(c,d)^2}{d}.
+\]
+As $e$ increases from 0 to 3 the four rows of orders are
+\[
+\begin{array}{rcl@{\qquad}rcl}
+G&:&s_j(1,-1,-1,1),&h&:&(3,-3,3,-3),\\
+U&:&s_j(4,0,0,4),&P&:&s_j(2,2,-2,-2).
+\end{array}
+\]
+The small poles of $G,h$ permit a cubic relation. The vanishing middle
+orders of $U$ will help separate the cusps in the Rankin calculation.
+
+\subhead{Two finite identities}
+Put $Z=G+G^{-1}$. Then
+\begin{equation}
+ h+4/h=Z^3-4Z^2+4,\qquad h+2G^2=P(hG^2+2).                 \label{etaid}
+\end{equation}
+The first difference has polar degree at most $16\cdot3=48$.
+The second has polar degree at most $\deg h+2\deg G+\deg P=56$.
+Expanding the defining products, both differences multiplied by $q^3$
+vanish modulo $q^{82}$, as certified in Section 7. Thus each has order
+at least 79 at infinity, proving both identities.
+
+\subhead{The map}
+Set
+\[
+ \LL=Z-1,\qquad p=-\frac{h+2G^2}{hG^2+2}=-P.
+\]
+Writing $a=h+2G^2,\ b=hG^2+2$, the identity
+\[
+ G^2(a^2+b^2)-((G^2-G+1)^2-7G^2)ab
+ =-2(G+1)^2G^3h\,(Z^3-4Z^2+4-h-4/h)
+\]
+gives $p+1/p=7-\LL^2$. We obtain a morphism
+$\phi\colon X_0(120)\to E$ by $(X,Y)=(-4p,8p\LL)$.
+At infinity $G\sim q,\ h\sim q^{-3},\ p\sim-q^{-2}$, so $\phi(\infty)=O$.
+The function $\LL$ has 16 simple poles on the modular curve, and degree
+two on $E$ by its equation in $p$. Consequently $\deg\phi=8$.
+\newpage
+\sectionmarkx{3. Normalizations and a symbol identity}
+The substitution $X=4(u-2),\ Y=8v$ gives the integral model
+\[
+ v^2=u^3+u^2-15u+18,\qquad \Delta=720.
+\]
+It is minimal since each discriminant exponent is below 12.
+At 3 and 5 the reduction is split multiplicative. At 2 translate
+$(1,1)$ to the origin, obtaining
+$v_1^2+2v_1=u_1^3+4u_1^2-10u_1+4$ with $\ord_2 b_8=2$.
+Tate's algorithm gives type III and conductor exponent 3.
+Thus $N=120$ and $(a_2,a_3,a_5)=(0,1,1)$.
+
+By modularity let $f=\sum_{n\ge1}a_n q^n$ be the corresponding normalized
+newform. The pullback of $\omega$ is holomorphic, so
+$-(q\,\dd p/\dd q)/(2p\LL)$ is a weight-two cusp form. Its first
+81 coefficients agree with those of $f$ computed by point counts and
+Euler recurrences. The index of $\GG$ is $288$, giving a weight-two
+vanishing bound $2\cdot288/12=48$. Hence
+\begin{equation}
+                \phi^*\omega=f\,\dd q/q=:\of .                    \label{pull}
+\end{equation}
+The eta transformation under $z\mapsto-1/z$ gives
+$W_{120}^*(G,h)=(G,4/h)$. Thus $\LL$ is fixed and $p$ is inverted.
+It follows that $f|W_{120}=-f$. At 3 and 5 the Atkin--Lehner signs are
+$-a_3=-a_5=-1$, so the sign at 8 is also $-1$. In database notation
+the curve is \href{https://www.lmfdb.org/EllipticCurve/Q/120/b/5}{120.b5}
+(Cremona 120a1) and the newform is
+\href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/120/2/a/b/}{120.2.a.b}.
+The root number is $+1$,
+and the functional equation gives $L'(E,0)=N L(f,2)/(4\pi^2)$.
+
+On the positive imaginary axis $G,h>0$, hence $\LL\ge1,\ p<0$.
+The path from $\ii\infty$ to 0 maps into $X>0,\ Y<0$, from $O$ to
+$(0,0)$ by Fricke inversion. This is one real half-branch.
+Retracing contributes zero, and no full real circuit is possible. Thus
+\begin{equation}
+              L(f,1)=\int_{\ii\infty}^0\of=\Om/2 .                 \label{center}
+\end{equation}
+
+\subhead{The symbol}
+Work in $K_2^M(\CC(X_0(N)))\otimes\QQ$, so signs inside symbols
+may be suppressed. The formulas for $p$ and $\LL$ give
+\[
+ h=-2p\,\frac{1+G^2/p}{1+pG^2},\qquad
+ (1+G^2/p)(1+pG^2)=2G^2(\LL+3).
+\]
+Apply the Steinberg relation to $-G^2/p$ and $-pG^2$. Then
+\begin{equation}
+\begin{aligned}
+ 2\{G,h\}&=2\{G,2p\}+\{p,(1+G^2/p)(1+pG^2)\}\\
+         &=\{p,\LL+3\}+\{pG^2,2\}=\phi^*\{x,y\}+\{pG^2,2\}.
+\end{aligned}                                                     \label{symbol}
+\end{equation}
+Here $\LL+3=-y(1+1/p)$ and $\{p,1+1/p\}=0$.
+In particular the constant symbol corrects the boundary before pairing.
+This argument only needs $p=xy$ to pull back to a modular unit.
+\newpage
+\sectionmarkx{4. A pairing adapted to level 120}
+For meromorphic functions on the modular curve define
+\[
+           \PP(g,h)=\int_{X_0(N)}\eta_2(g,h)\wedge\wbar .
+\]
+This is alternating and bilinear in the multiplicative arguments.
+Constant symbols pair to zero, since
+$\dd\arg g\wedge\wbar=-\ii\,\dd(\log|g|\wbar)$.
+For the Steinberg relation, $\eta_2(g,1-g)$ is the differential of the
+Bloch--Wigner dilogarithm of $g$, which is bounded. In each case
+Stokes' theorem on the complement of discs of radius $r$ gives boundary
+integrals tending to zero. Thus the pairing respects \eqref{symbol}.
+By \eqref{period}, \eqref{pull} and the degree of $\phi$,
+\begin{equation}
+                 2\PP(G,h)=-16\pi\Om\mu.                           \label{real}
+\end{equation}
+
+\subhead{A symmetry at 2}
+The half-translation $S(z)=z+1/2$ normalizes $\GG$.
+Indeed conjugation sends the upper right entry of a matrix
+$\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ to
+$b+(d-a)/2-c/4$, and the lower left entry is unchanged.
+Since $a_{2n}=0$, we have $S^*\of=-\of$. Up to constant factors,
+$S^*$ acts on each column of eta exponents by
+\[
+ M(a,b,c,d)=(-a,b+3a,c-a,d).
+\]
+This follows from $\eta(z+1/2)=\mathrm{const}\cdot
+\eta(2z)^3/(\eta(z)\eta(4z))$. The operator $W_8^*$ reverses each
+column, say by $R$. In general for $Q\parallel N$ (meaning
+$\gcd(Q,N/Q)=1$) an eta factor of index $t\mid N$ acquires the index
+$tQ/\gcd(t,Q)^2$. To check this, take
+$W_Q=\left(\begin{smallmatrix}Qa&b\\Nc&Qd\end{smallmatrix}\right)$
+of determinant $Q$, put $g=\gcd(t,Q)$ and $t'=tQ/g^2$. Then
+\[
+ g^{-1}\begin{pmatrix}t&0\\0&1\end{pmatrix}W_Q
+ =\begin{pmatrix}ga&tb/g\\Ncg/(tQ)&Qd/g\end{pmatrix}
+   \begin{pmatrix}t'&0\\0&1\end{pmatrix}.
+\]
+The first matrix on the right is integral of determinant one.
+The common half-weight factor cancels in the weight-zero quotient.
+
+Put $C=(S W_8)^2$. It preserves $\of$ and acts by $(RM)^2$ on exponents.
+Substitution shows that $h$ is taken to a constant times $1/h$,
+and $A=U/G^2=[(0,1,1,0),s]$ to a constant times itself. Thus
+$\PP(A,h)=-\PP(A,h)$, proving
+\begin{equation}
+                    \PP(U,h)=2\PP(G,h).                            \label{sym}
+\end{equation}
+
+\subhead{The Eisenstein family}
+We use the Rankin method of Mellit \cite[Section 3]{mellit},
+keeping the intermediate cusps at $2$.
+With $z=u+\ii v$ define, initially for $\Rea w>1$,
+\[
+ \EE(z,w)=\tfrac12\sum_{(c,d)=1}\frac{v^w}{|cz+d|^{2w}},\quad
+ F(z,w)=\sum_{i=0}^3\sum_{j\mid15}\lambda_i(w)s_j\,\EE(2^ijz,w),
+\]
+where $\lambda=(1,-2^{-w},-2^{-w},1)$.
+The coefficients sum to zero, as do their products with $\log(2^ij)$,
+identically in $w$. At 1 they are half the exponents of $U$.
+Using the first Kronecker limit formula in the normalization
+$\EE(z,w)=3/(\pi(w-1))+\mathrm{const}
+ -(3/\pi)\log(v|\eta(z)|^4)+O(w-1)$ gives
+\begin{equation}
+                         F(z,1)=-\frac6\pi\log|U(z)|.              \label{limit}
+\end{equation}
+\newpage
+\sectionmarkx{5. Unfolding and the bad primes}
+Let $E_\infty^N$ be the level-$N$ Eisenstein series normalized by
+the leading term $v^w$ at infinity, and put $B_h=(2\pi\ii)^{-1}h'/h$.
+The characters of $F$ and $B_h$ under $W_8,W_3,W_5$ are respectively
+$\alpha=(+,-,-)$ and $\beta=(-,+,+)$, by the index transformation of
+Section 4. Extend them multiplicatively to exact divisors. Their product
+is the character of $f$. Then
+\begin{equation}
+ F(z,w)=C(w)\sum_{Q\parallel N}\alpha_Q E_\infty^N(W_Q z,w),
+ \quad C(w)=(2^{3w}-2^w)(1-3^w)(1-5^w).                           \label{cusp}
+\end{equation}
+Indeed the leading term at infinity follows by summation, and at the
+other seven outer cusps by the characters. At the width-one scaling
+of $1/c$, the leading coefficient of $\EE(tz,w)$ is
+$((N/\gcd(c^2,N))\gcd(c,t)^2/t)^w$, by triangularizing the cusp
+matrix after scaling by $t$. At the eight intermediate cusps
+$e=\ord_2 c=1,2$ this gives a factor
+\[
+                 \sum_{i=0}^3\lambda_i(w)2^{w(2\min(i,e)-i)}=0 .
+\]
+After matching leading terms the difference is square integrable for
+real $w>1$. Its eigenvalue $w(1-w)<0$ for the nonnegative Laplacian
+forces it to vanish. This proves \eqref{cusp} by continuation.
+
+\subhead{The Dirichlet series}
+Write $J(w)=\int_{X_0(N)}F(z,w)B_h(z)\overline{f(z)}\,\dd u\,\dd v$.
+All eight unfolded terms agree. For $n>0$ the coefficient of $B_h$ is
+$-\sum_{d\mid(n,N)} e_d(h)d\,\sigma_1(n/d)$, where $\sigma_1$ sums
+positive divisors. Only odd $n$ contribute and $e_d(h)=1$ for odd $d$.
+Termwise integration for $\Rea w$ large gives
+\begin{equation}
+ J(w)=-\frac{8 C(w)\Gamma(w+1)}{(4\pi)^{w+1}}\,
+ \frac{L(f,w)L(f,w+1)}{\zeta(2w)}
+ \frac{1}{1-2^{-2w}}\prod_{\ell=3,5}\frac{1+\ell^{-w}}{1-\ell^{-2w}}.
+ \label{rankin}
+\end{equation}
+For a good prime $\ell$ put $T=\ell^{-w-1}$ in the recurrence identity
+\[
+ \sum_{r\ge0}a_{\ell^r}\sigma_1(\ell^r)T^r=
+ \frac{1-\ell^2T^2}{(1-a_\ell T+\ell T^2)(1-\ell a_\ell T+\ell^3T^2)} .
+\]
+At 3 and 5 we have $a_{\ell^r}=1$ and the extra divisor term supplies
+$1+\ell T$. At 2 the actual factor is 1. The corrections in
+\eqref{rankin} multiply $C(w)$ to $120^w$.
+
+The cusp form decays exponentially at every cusp. Continuing to 1 gives
+\[
+ J(1)=-\frac{3N}{\pi^4} L(f,1)L(f,2),\qquad
+ \int_{X_0(N)}\log|U|B_h\bar f\,\dd u\,\dd v
+       =\frac{N}{2\pi^3}L(f,1)L(f,2)
+\]
+by \eqref{limit}. Integrating $\dd(\log|U|\log|h|\wbar)$ over the punctured
+surface leaves boundary terms of size $O(r\log^2 r)$. Using
+$\dd z\wedge\dd\bar z=-2\ii\,\dd u\,\dd v$ gives
+\[
+ \PP(U,h)=-8\pi^2\int_{X_0(N)}\log|U|B_h\bar f\,\dd u\,\dd v
+         =-\frac{4N}{\pi}L(f,1)L(f,2).
+\]
+Equations \eqref{center}, \eqref{real} and \eqref{sym} now give
+$16\pi\Om\mu=2N\Om L(f,2)/\pi$. This proves \eqref{main}.\hfill$\square$
+\newpage
+\sectionmarkx{6. A second calculation of the real period}
+Here we obtain \eqref{real} from a lattice walk, independently of the
+symbol computation. We retain the map from Sections 2--3 and the
+arithmetic pairing of Sections 4--5.
+
+\subhead{A return probability}
+Let $S_n$ be the simple random walk on $\ZZ^2$ starting at the origin.
+The two diagonal coordinate increments are independent uniform signs.
+Thus $C_n=4^n\Pr(S_n=0)$ equals $\binom{2j}{j}^2$ for $n=2j$ and
+vanishes for odd $n$. Negating both torus coordinates and expanding
+the logarithm, with absolute convergence, yields
+\[
+ \mu=\log6-\sum_{n\ge1}\frac{C_n}{n6^n}
+     =\log2+\sum_{n\ge1}\frac{(2/3)^n}{n}\Pr(S_n\ne0).
+\]
+For $s\ge2$ define $r_s=4/(s+4)$ and
+$G_s(0)=\sum_{n\ge0}C_n/(s+4)^{n+1}$. Subtract the return term from
+the sum over all endpoints and integrate to find
+\[
+                \mu-\log2=\int_2^\infty(1/s-G_s(0))\,\dd s .
+\]
+In one dimension the return generating function is
+$U_0(w)=(1-w^2)^{-1/2}$. The strict first-return generating function
+is $1-1/U_0(w)$ by renewal. Fourier inversion in one diagonal
+coordinate and summation in the other give, for $0<t<\pi/2$,
+\[
+ A=s/2+2,\quad R=A/U_0(r_s\cos t)=\sqrt{A^2-4\cos^2t},\quad
+ c=(R-s/2)/2 .
+\]
+In particular
+\[
+ G_s(0)=\frac{2}{\pi(s+4)}\int_0^{\pi/2} U_0(r_s\cos t)\,\dd t
+       =\frac1\pi\int_0^{\pi/2}\frac{\dd t}{R},\qquad
+ 1/s-G_s(0)=\frac4{\pi s}\int_0^{\pi/2}\frac{c\,\dd t}{R}.
+\]
+
+\subhead{Changing the order of integration}
+Since $\cos^2 t=(1-c)(s+2+2c)/2$, we have
+$\dd t/R=\dd c/\sqrt{D}$, where
+$D=(1-c)(s+2+2c)(2c^2+sc-s)$.
+The region is $c_0=(\sqrt5-1)/2\le c<1$ and
+$2\le s\le2c^2/(1-c)$. Put
+\[
+ \ell_s(c)=2\acosh\!\left(c\sqrt{(s+2+2c)/s}\right),\qquad
+ -\frac{\partial_s\ell_s(c)}{\sqrt{1-c^2}}=\frac{2c}{s\sqrt D}.
+\]
+The derivative follows by squaring the argument and subtracting 1.
+At the upper $s$ endpoint $\ell_s(c)=0$. Tonelli's theorem applies to
+the nonnegative integrand. Integrating in $s$ and setting $c=\cos u$ gives
+\begin{equation}
+ \mu=\log2+\frac2\pi\int_0^{u_0}\ell_2(\cos u)\,\dd u,\qquad
+ u_0=\arccos c_0,\quad \ell_2(c)=2\acosh(c\sqrt{2+c}).               \label{walk}
+\end{equation}
+To see where the modular curve enters, let $G=-e^{\ii u}$.
+The numbers $V=-\exp(\pm\ell_2(c))$ satisfy
+$V+V^{-1}=2+Z^2(Z-4)/2$ with $Z=G+1/G=-2c$.
+This is precisely the first relation of \eqref{etaid} for $V=h/2$.
+\newpage
+\sectionmarkx{6.1. Descent from the double cover}
+On the normalization of the cover of $E$ given by $G+G^{-1}=1+\LL$, set
+\[
+ V=-\frac{G^2+p}{1+pG^2},\qquad
+ \widetilde\xi=2\eta_2(G,V)+\log2\,\dd\arg p .
+\]
+The discriminant $(\LL-1)(\LL+3)$ has simple zeros above $\LL=1$,
+so this is a genuine double cover. Substitution gives
+$V+1/V=2+Z^2(Z-4)/2$. The involution inverts both $G$ and $V$,
+leaving $\widetilde\xi$ invariant.
+
+\subhead{The four boundary points}
+Away from zeros and poles the form is closed by the Cauchy--Riemann
+equations. All zeros and poles of $p,V$ lie over $G=0,\infty$.
+For $G\to0$ on the branch $p\to0$, expansion gives
+\[
+            p=-G^2(1+2G+O(G^2)),\qquad V=2G^3(1+O(G)).
+\]
+The angular term of $2\eta_2(G,V)$ is $-2\log2\,\dd\arg G$,
+cancelled by $\log2\,\dd\arg p$. On the other branch $p,V$ are inverted.
+The involution deals with $G=\infty$. The remaining logarithmic terms
+have continuous local primitives. At ramification points one can
+average a local primitive under the involution and descend it, allowing
+an integrable square-root singularity in its differential.
+Thus the form descends to a real closed class $\xi$ on $E$.
+
+\subhead{The imaginary period}
+Take $p=e^{2\ii t}$ for $0\le t\le\pi$ and
+$\LL=-R=-\sqrt{9-4\cos^2t}$. This is a simple closed curve with
+$\omega=\ii\,\dd t/R$, hence a primitive positive imaginary cycle.
+Put $c=(R-1)/2$ and lift the path by
+\[
+      u=\operatorname{sgn}(\cos t)\arccos c,\qquad G=-e^{\ii u}.
+\]
+Then $u$ decreases from $u_0$ to $-u_0$. The identity
+$\sin(u/2)=\cos t/\sqrt{4+2c}$ shows continuity on the normalization
+at the midpoint. For $0<t<\pi/2$,
+\[
+  V=-\frac{\cos(u-t)}{\cos(u+t)},\qquad
+  \sin^2u=\frac{2(1+c)}{4+2c}\cos^2t<\cos^2 t .
+\]
+Hence $\cos(u+t)>0$ and $V\le-1$. Reflection
+$(u,t)\mapsto(-u,\pi-t)$ treats the second half. Therefore
+$\log|V|=\ell_2(\cos u)$. Since $|G|=1$, integrating and using
+\eqref{walk} gives
+\[
+            \oint\xi=4\int_0^{u_0}\ell_2(\cos u)\,\dd u+2\pi\log2
+                    =2\pi\mu .
+\]
+The real period vanishes by conjugation. The bilinear relation again
+gives $\int_E\xi\wedge\bar\omega=-2\pi\Om\mu$.
+On $X_0(120)$ the lift has $V=h/2$, so
+$\phi^*\xi=2\eta_2(G,h)+\log2\,\dd\arg(pG^2)$.
+The last term pairs to zero as in Section 4. The degree eight now
+gives \eqref{real} without the symbol identity.
+\newpage
+\sectionmarkx{7. Finite checks and scope}
+The accompanying script \texttt{checks/boyd6\_certificate.py} uses
+only integers and rational numbers from the Python standard library.
+We specify the finite computation here so it can be implemented
+independently.
+
+\subhead{Power series}
+For each eta quotient remove $q^{\sum d e_d/24}$. Multiply
+$(1-q^{dm})^{e_d}$ for $d\mid120$, $m\ge1$, $dm<82$ in
+$\ZZ[q]/(q^{82})$. Invert series with constant term 1 recursively.
+Write $G=qg$, $h=q^{-3}h_0$, and put
+\[
+ z_0=q^2g+1/g,\quad L_0=z_0-q,\qquad
+ R_0=\frac{h_0+2q^5g^2}{h_0g^2+2q}.
+\]
+The test compares $h_0+4q^6/h_0$ with $z_0^3-4qz_0^2+4q^3$ and
+$R_0$ with $q^2P$. Since $h_0g^2+2q$ has constant term 1, these
+are exactly the two cleared tests in Section 2. For Section 3 compare
+\[
+       q(2-qR_0'/R_0)/L_0\quad\text{with}\quad
+       2\sum_{n=1}^{81}a_nq^n\pmod{q^{82}}.
+\]
+Here $R_0'$ denotes the formal derivative. For each prime $\ell\le81$,
+$a_\ell$ is $\ell$ minus the number of affine solutions of the integral
+model over $\mathbb F_\ell$. Use multiplicativity and
+$a_{\ell^r}=a_\ell a_{\ell^{r-1}}-\mathbf1_{\ell\nmid N}\ell a_{\ell^{r-2}}$
+for $r\ge2$. The beginning is $q+q^3+q^5+q^9-4q^{11}+6q^{13}+\cdots$.
+
+\subhead{Provenance and scope}
+The genus-one comparisons of Lal\'in \cite{lalin} and the modular-unit
+calculation of Brunault \cite[Appendix B]{brunault} are precedents
+for the regulator approach. Here the calculation concerns the real
+identity \eqref{main}. It makes no assertion about integral models
+of motivic classes at bad primes or about priority. The finite checks
+do not certify the analytic arguments.
+
+\smallskip
+\noindent{\small\textbf{AI disclosure.} OpenAI's Codex was used extensively in
+developing the arguments, preparing the text and writing and running
+the checks. This proof draft has not undergone external peer review.}
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{eta}
+A. Arnold-Roksandich, K. James and R. Keaton,
+\emph{Counting eta-quotients of prime level},
+\href{https://arxiv.org/abs/1611.08969}{arXiv:1611.08969}.
+\bibitem{boyd}
+D. W. Boyd, \emph{Mahler's measure and special values of $L$-functions},
+Experiment. Math. \textbf{7} (1998), 37--82.
+\href{https://doi.org/10.1080/10586458.1998.10504357}{doi:10.1080/10586458.1998.10504357}.
+\bibitem{brunault}
+F. Brunault, Appendix B in M. Asakura and M. Chida,
+\emph{A numerical approach toward the $p$-adic Beilinson conjecture
+for elliptic curves over $\QQ$}, \href{https://arxiv.org/abs/2003.08888}{arXiv:2003.08888}.
+\bibitem{lalin}
+M. N. Lal\'in, \emph{On a conjecture by Boyd},
+\href{https://arxiv.org/abs/0908.1435}{arXiv:0908.1435}.
+\bibitem{mellit}
+A. Mellit, \emph{Elliptic dilogarithms and parallel lines},
+\href{https://arxiv.org/abs/1207.4722}{arXiv:1207.4722}.
+\end{thebibliography}
+\endgroup
+\end{document}

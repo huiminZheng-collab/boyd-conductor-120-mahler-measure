@@ -1,0 +1,36 @@
+Conductor 120  |  Public proof draft v1.0
+
+Time UTC                           2026-12-19T04:24:47+00:00
+Time Asia/Shanghai                 2026-12-19T12:24:47+08:00
+TSA URL                            http://timestamp.digicert.com
+TSA signer                         DigiCert SHA256 RSA4096 Timestamp Responder 2026 1
+TSA intermediate                   DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1
+Root                               DigiCert Trusted Root G4
+Root SHA256 (DER)                  552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988
+Policy OID                         2.16.840.1.114412.7.1
+Serial                             0x7492EE018425DE63F5B664C8822CC793
+Nonce                              0xC849B45A1175A94D
+SHA256 of MANIFEST.sha256          27b9f17929400a9802c69bb354288e0e189c88ddb52b5e20423a8041338a8b26
+SHA256 of manifest.tsq             353ae703afce2fd5d016c390fd3ef051047e61f9e0835473f39dfac74ea1d77e
+SHA256 of manifest.tsr             50d950b31a78bba9fc03fad6230715be21e11a425fb87975e320661b3a9455c1
+SHA256 of manifest.sig             b337478799e6c92339235a29a7b6064b9a68832b09c702ef56b3fe779ee454be
+Ed25519 public key (SPKI SHA256)   70e828e66cb5880c57005d0968d04314b390308169624ee952a6e57eefb525e1
+SHA256 of paper.pdf                32e3b9172e444eb47c9437bd4c0f803bbbc4e04c1fb242a6231f8458eff48c2d
+
+DigiCert signed an RFC 3161 timestamp for the SHA-256 imprint of MANIFEST.sha256.
+It establishes that the digest existed by the certified time. It makes no
+claim about authorship, priority, correctness or peer review. The detached
+Ed25519 signature uses a release-specific key without an identity certificate.
+
+The issuer chain and signature were checked both with a local trust bundle
+and with the included DigiCert Trusted Root G4. Independently compare its
+fingerprint with the root in a trusted store before using the included copy.
+DigiCert roots are listed at https://www.digicert.com/kb/digicert-root-certificates.htm
+
+Run from the directory containing MANIFEST.sha256 with OpenSSL 3.
+
+sha256sum -c MANIFEST.sha256
+openssl pkeyutl -verify -rawin -pubin -inkey timestamp/release-key.pem -in MANIFEST.sha256 -sigfile timestamp/manifest.sig
+openssl ts -verify -queryfile timestamp/manifest.tsq -in timestamp/manifest.tsr -CAfile timestamp/tsa-root.pem
+openssl ts -verify -data MANIFEST.sha256 -in timestamp/manifest.tsr -CAfile timestamp/tsa-root.pem
+openssl ts -reply -in timestamp/manifest.tsr -text
